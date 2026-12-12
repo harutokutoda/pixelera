@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minesweeper</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <main class="game">
+    <h1 class="title">Minesweeper</h1>
+
+    <!-- HUD -->
+    <div class="hud">
+      <div class="stat">
+        <span class="label">Time</span>
+        <span class="value" id="timer">000</span>
+      </div>
+      <div class="stat">
+        <span class="label">Mines</span>
+        <span class="value" id="mine-count">10</span>
+      </div>
+      <div class="stat">
+        <span class="label">Score</span>
+        <span class="value" id="score">0</span>
+      </div>
+    </div>
+
+    <!-- Status message -->
+    <p class="status" id="status">Click any cell to start</p>
+
+    <!-- 9 x 9 board (cells injected by JS) -->
+    <div class="board" id="board" role="grid" aria-label="Minesweeper board"></div>
+
+    <!-- Controls -->
+    <div class="controls">
+      <button class="btn" id="flag-toggle" type="button">
+        🚩 Flag Mode: <strong>Off</strong>
+      </button>
+      <button class="btn primary" id="restart" type="button">Restart</button>
+    </div>
+
+    <p class="hint">Left‑click to reveal &nbsp;•&nbsp; Right‑click to flag</p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
