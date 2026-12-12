@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#04050c" />
+<title>Pixelera — Space Invaders</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div id="app">
+
+  <header class="topbar">
+    <h1 class="brand">PIXELERA<span class="brand-sub">SPACE INVADERS</span></h1>
+    <div class="stats">
+      <div class="stat"><span class="k">SCORE</span><span class="v" id="scoreVal">0</span></div>
+      <div class="stat"><span class="k">HIGH</span><span class="v" id="highVal">0</span></div>
+      <div class="stat"><span class="k">WAVE</span><span class="v" id="waveVal">1</span></div>
+      <div class="stat"><span class="k">LIVES</span><span class="v lives" id="livesVal" aria-label="3 lives remaining"></span></div>
+    </div>
+  </header>
+
+  <div class="stage-wrap" id="stageWrap">
+    <div class="stage" id="stage">
+      <canvas id="game" width="480" height="640" aria-label="Space Invaders battlefield"></canvas>
+      <div class="overlay" id="overlay" role="dialog" aria-modal="true">
+        <div class="panel">
+          <h1 id="ovTitle">PIXELERA</h1>
+          <p class="sub" id="ovSub">SPACE INVADERS</p>
+          <div class="body" id="ovBody"></div>
+          <button class="btn primary" id="ovBtn" type="button">START</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="touchpad" id="touchpad">
+    <button class="tbtn" id="tLeft" type="button" aria-label="Move left">◀</button>
+    <button class="tbtn fire" id="tFire" type="button" aria-label="Fire">FIRE</button>
+    <button class="tbtn" id="tRight" type="button" aria-label="Move right">▶</button>
+  </div>
+
+  <div class="buttons">
+    <button class="btn primary" id="btnStart" type="button">START</button>
+    <button class="btn" id="btnPause" type="button" disabled>PAUSE</button>
+    <button class="btn" id="btnRestart" type="button">RESTART</button>
+    <button class="btn" id="btnMute" type="button" aria-pressed="false">SOUND ON</button>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
