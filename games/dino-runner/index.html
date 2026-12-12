@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0d">
+<title>Pixelera — Dino Runner</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="stage">
+  <div class="frame">
+    <canvas id="game" role="img" aria-label="Dino Runner game area">
+      Your browser does not support the canvas element.
+    </canvas>
+
+    <button class="pause-btn" id="pauseBtn" type="button" aria-label="Pause game" hidden>
+      <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false">
+        <rect x="3" y="2" width="3.5" height="12" rx="1" fill="currentColor"></rect>
+        <rect x="9.5" y="2" width="3.5" height="12" rx="1" fill="currentColor"></rect>
+      </svg>
+    </button>
+
+    <div class="overlay" id="overlay" hidden>
+
+      <!-- ── MAIN MENU ───────────────────────────────── -->
+      <section class="panel" data-screen="menu" role="dialog" aria-modal="true"
+               aria-labelledby="menuTitle" hidden>
+        <p class="eyebrow">Pixelera</p>
+        <h1 class="panel-title" id="menuTitle">Dino Runner</h1>
+        <ul class="keys">
+          <li><span class="keygroup"><kbd>Space</kbd><kbd>↑</kbd></span><span class="keylabel">Jump</span></li>
+          <li><span class="keygroup"><kbd>P</kbd><kbd>Esc</kbd></span><span class="keylabel">Pause</span></li>
+          <li><span class="keygroup"><kbd>R</kbd></span><span class="keylabel">Restart</span></li>
+        </ul>
+        <p class="panel-note">Every 1000 points the sky bleeds red — and nothing can stop you.</p>
+        <div class="actions">
+          <button class="btn btn-primary" type="button" data-action="play">Play</button>
+        </div>
+      </section>
+
+      <!-- ── PAUSE ────────────────────────────────────── -->
+      <section class="panel" data-screen="pause" role="dialog" aria-modal="true"
+               aria-labelledby="pauseTitle" hidden>
+        <p class="eyebrow">Pixelera</p>
+        <h1 class="panel-title" id="pauseTitle">Paused</h1>
+        <p class="panel-note">The desert waits.</p>
+        <div class="actions">
+          <button class="btn btn-primary" type="button" data-action="resume">Resume</button>
+          <button class="btn" type="button" data-action="restart">Restart</button>
+          <button class="btn" type="button" data-action="menu">Main Menu</button>
+        </div>
+      </section>
+
+      <!-- ── GAME OVER ────────────────────────────────── -->
+      <section class="panel" data-screen="over" role="dialog" aria-modal="true"
+               aria-labelledby="overTitle" hidden>
+        <p class="eyebrow">Pixelera</p>
+        <h1 class="panel-title" id="overTitle">Game Over</h1>
+        <div class="stats">
+          <div class="stat"><span class="stat-label">Score</span><span class="stat-value" id="finalScore">00000</span></div>
+          <div class="stat"><span class="stat-label">Best</span><span class="stat-value" id="finalBest">00000</span></div>
+        </div>
+        <div class="actions">
+          <button class="btn btn-primary" type="button" data-action="restart">Play Again</button>
+          <button class="btn" type="button" data-action="menu">Main Menu</button>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <p class="hint"><b>Space</b> jump · <b>P</b> pause · <b>R</b> restart</p>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
