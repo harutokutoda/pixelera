@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10101c">
+<title>Pixelera — Classics Never Fade</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #10101c;
+    color: #fff;
+    min-height: 100vh;
+}
+
+header {
+    text-align: center;
+    padding: 65px 20px 45px;
+    background: linear-gradient(135deg, #191936, #25204b);
+    border-bottom: 1px solid #37345b;
+}
+
+.logo {
+    font-size: clamp(38px, 8vw, 65px);
+    font-weight: 900;
+    color: #a78bfa;
+    letter-spacing: 3px;
+}
+
+.tagline {
+    color: #c4c1d8;
+    margin-top: 12px;
+    font-size: 15px;
+}
+
+header p {
+    margin-top: 22px;
+    color: #aaa8c0;
+}
+
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 40px 20px;
+}
+
+.section-title {
+    font-size: 23px;
+    margin-bottom: 22px;
+}
+
+.game-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.game-card {
+    background: #1b1b2c;
+    border: 1px solid #34344b;
+    border-radius: 14px;
+    padding: 24px;
+    transition: 0.2s;
+}
+
+.game-card:hover {
+    transform: translateY(-5px);
+    border-color: #a78bfa;
+}
+
+.game-icon {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.game-card h3 {
+    font-size: 19px;
+    margin-bottom: 9px;
+}
+
+.game-card p {
+    color: #aaa8c0;
+    font-size: 13px;
+    line-height: 1.6;
+    min-height: 42px;
+}
+
+.launch {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 11px 18px;
+    background: #8b5cf6;
+    color: white;
+    text-decoration: none;
+    border-radius: 7px;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.launch:hover {
+    background: #7042d8;
+}
+
+.status {
+    display: inline-block;
+    margin-top: 13px;
+    color: #86efac;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+footer {
+    text-align: center;
+    padding: 30px 15px;
+    color: #77758e;
+    border-top: 1px solid #29293d;
+    font-size: 13px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">PIXELERA</div>
+    <div class="tagline">CLASSICS NEVER FADE.</div>
+    <p>Your home for timeless arcade experiences.</p>
+</header>
+
+<main>
+    <h2 class="section-title">🎮 Game Collection</h2>
+
+    <div class="game-grid">
+
+        <div class="game-card">
+            <div class="game-icon">💣</div>
+            <h3>Minesweeper</h3>
+            <p>Find the safe tiles and avoid hidden mines.</p>
+            <span class="status">COMPLETED</span>
+            <br>
+            <a class="launch" href="games/minesweeper/index.html">Play Game →</a>
+        </div>
+
+        <div class="game-card">
+            <div class="game-icon">🐍</div>
+            <h3>Snake</h3>
+            <p>Eat, grow, and avoid crashing into yourself.</p>
+            <span class="status">COMPLETED</span>
+            <br>
+            <a class="launch" href="games/snake/index.html">Play Game →</a>
+        </div>
+
+        <div class="game-card">
+            <div class="game-icon">🃏</div>
+            <h3>Solitaire</h3>
+            <p>Arrange your cards and complete the game.</p>
+            <span class="status">COMPLETED</span>
+            <br>
+            <a class="launch" href="games/solitaire/index.html">Play Game →</a>
+        </div>
+
+        <div class="game-card">
+            <div class="game-icon">🦖</div>
+            <h3>Dino Runner</h3>
+            <p>Jump over obstacles and beat your high score.</p>
+            <span class="status">COMPLETED</span>
+            <br>
+            <a class="launch" href="games/dino-runner/index.html">Play Game →</a>
+        </div>
+
+        <div class="game-card">
+            <div class="game-icon">🧱</div>
+            <h3>Breakout</h3>
+            <p>Break every brick using your bouncing ball.</p>
+            <span class="status">COMPLETED</span>
+            <br>
+            <a class="launch" href="games/breakout/index.html">Play Game →</a>
+        </div>
+
+        <div class="game-card">
+            <div class="game-icon">👾</div>
+            <h3>Space Invaders</h3>
+            <p>Defend Earth against waves of invading aliens.</p>
+            <span class="status">COMPLETED</span>
+            <br>
+            <a class="launch" href="games/space-invaders/index.html">Play Game →</a>
+        </div>
+
+    </div>
+</main>
+
+<footer>
+    <p>PIXELERA © 2026</p>
+    <p style="margin-top:8px;">Classics Never Fade.</p>
+</footer>
+
+</body>
+  </html>
+  
