@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Snake</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <main class="game">
+    <h1 class="title">Snake</h1>
+
+    <!-- HUD -->
+    <div class="hud">
+      <div class="stat">
+        <span class="label">Score</span>
+        <span class="value" id="score">0</span>
+      </div>
+      <div class="stat">
+        <span class="label">Best</span>
+        <span class="value" id="best">0</span>
+      </div>
+      <div class="stat">
+        <span class="label">Speed</span>
+        <span class="value" id="level">1</span>
+      </div>
+    </div>
+
+    <!-- Board + overlay -->
+    <div class="canvas-wrap">
+      <canvas id="board" width="400" height="400" aria-label="Snake game board"></canvas>
+
+      <div class="overlay" id="overlay">
+        <p class="overlay-title" id="overlay-title">Ready?</p>
+        <p class="overlay-text" id="overlay-text">Press an arrow key to start</p>
+      </div>
+    </div>
+
+    <p class="status" id="status" aria-live="polite">Use arrow keys or WASD to move</p>
+
+    <!-- Controls -->
+    <div class="controls">
+      <button class="btn primary" id="restart" type="button">Restart</button>
+      <button class="btn" id="pause" type="button" disabled>Pause</button>
+    </div>
+
+    <p class="hint">Arrows / WASD to steer &nbsp;•&nbsp; Space to pause &nbsp;•&nbsp; Swipe on mobile</p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
