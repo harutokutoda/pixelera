@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#0a0716">
+<title>Whack-a-Mole — Pixelera</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <header class="header">
+    <h1 class="title">Whack-a-Mole</h1>
+    <p class="subtitle">Pixelera &middot; Classics Never Fade</p>
+  </header>
+
+  <div class="hud">
+    <div class="hud__item">
+      <span class="hud__label">Score</span>
+      <span class="hud__value" id="score" aria-live="polite">0</span>
+    </div>
+    <div class="hud__item">
+      <span class="hud__label">Time</span>
+      <span class="hud__value" id="time">60</span>
+    </div>
+    <div class="hud__item">
+      <span class="hud__label">Best</span>
+      <span class="hud__value" id="best">0</span>
+    </div>
+  </div>
+
+  <div class="board-wrap">
+    <div class="board" id="board" role="group" aria-label="Whack-a-mole board"></div>
+
+    <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="ovTitle" aria-hidden="true">
+      <div class="overlay__card">
+        <h2 class="overlay__title" id="ovTitle">Ready?</h2>
+        <p class="overlay__text" id="ovText"></p>
+        <div class="overlay__stats" id="ovStats"></div>
+        <p class="overlay__note" id="ovNote"></p>
+        <button class="btn btn--primary btn--lg" id="ovBtn" type="button">Start Game</button>
+        <p class="overlay__hint" id="ovHint"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <div class="diff" role="group" aria-label="Difficulty">
+      <button class="diff__btn is-active" type="button" data-diff="easy">Easy</button>
+      <button class="diff__btn" type="button" data-diff="medium">Medium</button>
+      <button class="diff__btn" type="button" data-diff="hard">Hard</button>
+    </div>
+    <div class="actions">
+      <button class="btn btn--primary" id="btnPrimary" type="button">Start</button>
+      <button class="btn" id="btnRestart" type="button">Restart</button>
+    </div>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
