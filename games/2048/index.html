@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2048 | Pixelera</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <div><p class="brand">Pixelera</p><h1>2048</h1></div>
+    <div class="scores">
+      <div class="panel">Score<b id="score">0</b></div>
+      <div class="panel">Best<b id="best">0</b></div>
+    </div>
+  </header>
+  <nav>
+    <button id="new">New game</button>
+    <button id="undo">Undo</button>
+    <button id="mute" aria-pressed="false">Sound on</button>
+  </nav>
+  <div id="board" aria-label="2048 board">
+    <div id="cells"></div>
+    <div id="tiles"></div>
+    <div id="overlay" role="dialog" aria-labelledby="title" hidden>
+      <h2 id="title"></h2><p id="text"></p>
+      <div><button id="primary"></button><button id="secondary"></button></div>
+    </div>
+  </div>
+  <p class="help">Swipe, or use arrow keys / WASD. Match tiles to reach 2048.</p>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
