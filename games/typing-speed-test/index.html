@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Typing Speed Test | Pixelera</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <p class="brand">Pixelera</p>
+  <h1>Typing Speed Test</h1>
+  <div id="durations" role="group" aria-label="Test duration">
+    <button data-seconds="15">15s</button>
+    <button data-seconds="30">30s</button>
+    <button data-seconds="60">60s</button>
+    <button data-seconds="120">120s</button>
+  </div>
+  <p id="best"></p>
+
+  <section id="test">
+    <div class="stats">
+      <p>Time <b id="time"></b></p>
+      <p>WPM <b id="wpm"></b></p>
+      <p>Accuracy <b id="accuracy"></b></p>
+      <p>Correct <b id="correct"></b></p>
+      <p>Wrong <b id="wrong"></b></p>
+    </div>
+    <div class="bar"><i id="progress"></i></div>
+    <div id="passage"></div>
+    <label for="input">Type the passage. The timer starts with your first key.</label>
+    <input id="input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Start typing here">
+    <button id="restart">Restart with new text</button>
+  </section>
+
+  <section id="results" hidden>
+    <h2 id="heading" tabindex="-1">Time’s up!</h2>
+    <p class="big"><b id="rWpm"></b> WPM</p>
+    <dl>
+      <dt>Accuracy</dt><dd id="rAccuracy"></dd>
+      <dt>Correct characters</dt><dd id="rCorrect"></dd>
+      <dt>Incorrect characters</dt><dd id="rWrong"></dd>
+      <dt>Test duration</dt><dd id="rDuration"></dd>
+    </dl>
+    <button id="again">Try again (same text)</button>
+    <button id="fresh">New text</button>
+  </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
