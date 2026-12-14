@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070a12">
+  <title>Pixelera · Tic-Tac-Toe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1 class="title">TIC <span>TAC</span> TOE</h1>
+      <p class="subtitle">PIXELERA ARCADE</p>
+    </header>
+
+    <main class="main">
+      <section class="controls" aria-label="Game settings">
+        <div class="control-group">
+          <label>MODE</label>
+          <div class="segmented" id="modeGroup">
+            <button class="seg-btn active" data-mode="pvp" type="button" aria-pressed="true">2P LOCAL</button>
+            <button class="seg-btn" data-mode="pvc" type="button" aria-pressed="false">VS CPU</button>
+          </div>
+        </div>
+
+        <div class="control-group" id="difficultyGroup">
+          <label>DIFFICULTY</label>
+          <div class="segmented" id="diffGroup">
+            <button class="seg-btn" data-diff="easy" type="button" aria-pressed="false">EASY</button>
+            <button class="seg-btn active" data-diff="medium" type="button" aria-pressed="true">MEDIUM</button>
+            <button class="seg-btn" data-diff="hard" type="button" aria-pressed="false">HARD</button>
+          </div>
+        </div>
+
+        <div class="control-group" id="markGroupWrap">
+          <label>YOUR MARK</label>
+          <div class="segmented" id="markGroup">
+            <button class="seg-btn active mark-x" data-mark="X" type="button" aria-pressed="true">X</button>
+            <button class="seg-btn mark-o" data-mark="O" type="button" aria-pressed="false">O</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="status" id="status" aria-live="polite">
+        <span class="status-text" id="statusText">X'S TURN</span>
+        <span class="thinking" id="thinking" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </span>
+      </section>
+
+      <section class="board-wrap">
+        <div class="board" id="board" role="group" aria-label="Tic-Tac-Toe board"></div>
+      </section>
+
+      <section class="scoreboard" aria-label="Scoreboard">
+        <div class="score-card x-card">
+          <span class="score-label" id="xLabel">X</span>
+          <span class="score-value" id="scoreX">0</span>
+        </div>
+        <div class="score-card draw-card">
+          <span class="score-label">DRAWS</span>
+          <span class="score-value" id="scoreDraws">0</span>
+        </div>
+        <div class="score-card o-card">
+          <span class="score-label" id="oLabel">O</span>
+          <span class="score-value" id="scoreO">0</span>
+        </div>
+      </section>
+
+      <section class="actions">
+        <button class="btn primary" id="restartBtn" type="button">RESTART</button>
+        <button class="btn" id="newMatchBtn" type="button">NEW MATCH</button>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>© PIXELERA</span>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
