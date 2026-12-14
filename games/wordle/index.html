@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Quest | Pixelera</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header><p>Pixelera</p><h1>Word Quest</h1></header>
+  <nav>
+    <button id="daily">Daily</button>
+    <button id="practice">Practice</button>
+    <button id="statsButton">Stats</button>
+    <button id="restart">New word</button>
+  </nav>
+  <p id="message" role="status"></p>
+  <div id="board" aria-label="Guess grid"></div>
+  <div id="keys" aria-label="Keyboard"></div>
+  <dialog id="panel">
+    <h2 id="panelTitle"></h2>
+    <div class="numbers">
+      <p><b id="played"></b>Played</p><p><b id="wins"></b>Wins</p><p><b id="percent"></b>Win %</p>
+      <p><b id="streak"></b>Streak</p><p><b id="bestStreak"></b>Best</p>
+    </div>
+    <h3>Guess distribution (daily)</h3>
+    <div id="distribution"></div>
+    <pre id="shareText"></pre>
+    <button id="copy">Copy result</button>
+    <button id="close">Close</button>
+  </dialog>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
