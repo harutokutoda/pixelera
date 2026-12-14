@@ -4,205 +4,624 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#10101c">
+<meta name="theme-color" content="#10111c">
 <title>Pixelera — Classics Never Fade</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+:root {
+  --bg:#10111c;
+  --surface:#191b2b;
+  --surface2:#22243a;
+  --text:#f5f3ff;
+  --muted:#a6a7bd;
+  --line:#363950;
+  --pink:#ff5c9a;
+  --cyan:#55e6e0;
+  --yellow:#ffd166;
+  --green:#80ed99;
 }
+
+* {box-sizing:border-box}
 
 body {
-    font-family: Arial, sans-serif;
-    background: #10101c;
-    color: #fff;
-    min-height: 100vh;
+  margin:0;
+  min-height:100vh;
+  color:var(--text);
+  background:
+    radial-gradient(ellipse at 80% 0%,rgba(117,75,160,.22),transparent 38%),
+    var(--bg);
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 
-header {
-    text-align: center;
-    padding: 65px 20px 45px;
-    background: linear-gradient(135deg, #191936, #25204b);
-    border-bottom: 1px solid #37345b;
+a {color:inherit}
+
+.container {
+  width:min(1160px,calc(100% - 36px));
+  margin:auto;
 }
 
-.logo {
-    font-size: clamp(38px, 8vw, 65px);
-    font-weight: 900;
-    color: #a78bfa;
-    letter-spacing: 3px;
+.topbar {
+  min-height:76px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+  border-bottom:1px solid rgba(255,255,255,.08);
 }
 
-.tagline {
-    color: #c4c1d8;
-    margin-top: 12px;
-    font-size: 15px;
+.brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-weight:900;
+  letter-spacing:.12em;
+  text-decoration:none;
 }
 
-header p {
-    margin-top: 22px;
-    color: #aaa8c0;
+.brand-mark {
+  width:42px;
+  height:42px;
+  display:grid;
+  place-items:center;
+  border-radius:12px;
+  font-size:23px;
+  color:white;
+  background:linear-gradient(135deg,var(--pink),#8872ff);
+  box-shadow:0 8px 28px rgba(255,92,154,.22);
 }
 
-main {
-    max-width: 1100px;
-    margin: auto;
-    padding: 40px 20px;
+.top-tag {
+  border:1px solid var(--line);
+  border-radius:999px;
+  padding:7px 12px;
+  color:var(--muted);
+  font-size:11px;
+  letter-spacing:.12em;
 }
 
-.section-title {
-    font-size: 23px;
-    margin-bottom: 22px;
+.hero {
+  padding:66px 0 38px;
+  max-width:780px;
 }
 
-.game-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 20px;
+.eyebrow {
+  color:var(--cyan);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+}
+
+h1 {
+  margin:13px 0 14px;
+  font-size:clamp(42px,8vw,76px);
+  line-height:.98;
+  letter-spacing:-.06em;
+}
+
+h1 span {color:var(--pink)}
+
+.hero-copy {
+  max-width:620px;
+  color:var(--muted);
+  font-size:17px;
+  line-height:1.7;
+}
+
+.hero-stats {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:25px;
+}
+
+.stat {
+  min-width:115px;
+  padding:11px 14px;
+  border:1px solid var(--line);
+  border-radius:13px;
+  background:rgba(255,255,255,.035);
+}
+
+.stat strong {
+  display:block;
+  font-size:21px;
+}
+
+.stat small {
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+}
+
+.library-head {
+  display:flex;
+  align-items:end;
+  justify-content:space-between;
+  gap:12px;
+  margin:20px 0 14px;
+}
+
+.library-head h2 {
+  margin:0;
+  font-size:22px;
+}
+
+.library-head p {
+  margin:4px 0 0;
+  color:var(--muted);
+  font-size:13px;
+}
+
+.game-count {
+  color:var(--muted);
+  font-size:12px;
+}
+
+.toolbar {
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin:18px 0 22px;
+}
+
+.search {
+  flex:1;
+  min-width:220px;
+  padding:12px 14px;
+  color:var(--text);
+  border:1px solid var(--line);
+  border-radius:11px;
+  background:var(--surface);
+  font:inherit;
+  outline:none;
+}
+
+.search:focus {border-color:var(--cyan)}
+
+.filter {
+  padding:10px 14px;
+  color:var(--muted);
+  cursor:pointer;
+  border:1px solid var(--line);
+  border-radius:999px;
+  background:var(--surface);
+  font:inherit;
+  font-size:13px;
+}
+
+.filter.active {
+  color:var(--cyan);
+  border-color:var(--cyan);
+  background:rgba(85,230,224,.08);
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;
 }
 
 .game-card {
-    background: #1b1b2c;
-    border: 1px solid #34344b;
-    border-radius: 14px;
-    padding: 24px;
-    transition: 0.2s;
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  padding:17px;
+  border:1px solid var(--line);
+  border-radius:16px;
+  background:linear-gradient(145deg,var(--surface2),var(--surface));
+  transition:transform .18s,border-color .18s;
 }
 
 .game-card:hover {
-    transform: translateY(-5px);
-    border-color: #a78bfa;
+  transform:translateY(-3px);
+  border-color:#777ca8;
+}
+
+.card-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:10px;
 }
 
 .game-icon {
-    font-size: 42px;
-    margin-bottom: 15px;
-}
-
-.game-card h3 {
-    font-size: 19px;
-    margin-bottom: 9px;
-}
-
-.game-card p {
-    color: #aaa8c0;
-    font-size: 13px;
-    line-height: 1.6;
-    min-height: 42px;
-}
-
-.launch {
-    display: inline-block;
-    margin-top: 20px;
-    padding: 11px 18px;
-    background: #8b5cf6;
-    color: white;
-    text-decoration: none;
-    border-radius: 7px;
-    font-weight: bold;
-    font-size: 13px;
-}
-
-.launch:hover {
-    background: #7042d8;
+  width:47px;
+  height:47px;
+  display:grid;
+  place-items:center;
+  border-radius:13px;
+  background:rgba(255,255,255,.07);
+  font-size:25px;
 }
 
 .status {
-    display: inline-block;
-    margin-top: 13px;
-    color: #86efac;
-    font-size: 11px;
-    font-weight: bold;
+  padding:5px 8px;
+  border-radius:999px;
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+
+.status.ready {
+  color:var(--green);
+  border:1px solid rgba(128,237,153,.3);
+  background:rgba(128,237,153,.07);
+}
+
+.status.soon {
+  color:var(--yellow);
+  border:1px solid rgba(255,209,102,.3);
+  background:rgba(255,209,102,.07);
+}
+
+.game-card h3 {
+  margin:14px 0 5px;
+  font-size:18px;
+}
+
+.game-card p {
+  min-height:40px;
+  margin:0 0 16px;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.55;
+}
+
+.launch {
+  display:block;
+  margin-top:auto;
+  padding:10px 13px;
+  text-align:center;
+  border-radius:10px;
+  background:var(--pink);
+  color:#21111d;
+  text-decoration:none;
+  font-size:13px;
+  font-weight:850;
+}
+
+.launch:hover {filter:brightness(1.1)}
+
+.launch.disabled {
+  color:#a7a8bd;
+  background:#ffffff0c;
+  border:1px solid var(--line);
+  cursor:default;
+}
+
+.empty {
+  display:none;
+  padding:30px;
+  text-align:center;
+  color:var(--muted);
+  border:1px dashed var(--line);
+  border-radius:14px;
+}
+
+.note {
+  margin-top:34px;
+  padding:20px;
+  border:1px solid #4a4264;
+  border-radius:16px;
+  background:linear-gradient(135deg,rgba(112,83,158,.2),rgba(255,92,154,.06));
+}
+
+.note h2 {
+  margin:0 0 5px;
+  font-size:18px;
+}
+
+.note p {
+  margin:0;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.65;
 }
 
 footer {
-    text-align: center;
-    padding: 30px 15px;
-    color: #77758e;
-    border-top: 1px solid #29293d;
-    font-size: 13px;
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  margin:28px 0 0;
+  padding-top:18px;
+  border-top:1px solid rgba(255,255,255,.08);
+  color:var(--muted);
+  font-size:12px;
 }
 
+footer strong {color:var(--text)}
+
+@media(max-width:850px) {
+  .grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+@media(max-width:560px) {
+  .container {width:min(100% - 26px,1160px)}
+  .hero {padding-top:48px}
+  .grid {grid-template-columns:1fr}
+  .game-card p {min-height:0}
+  .top-tag {font-size:9px}
+}
 </style>
 </head>
 
 <body>
+<div class="container">
 
-<header>
-    <div class="logo">PIXELERA</div>
-    <div class="tagline">CLASSICS NEVER FADE.</div>
-    <p>Your home for timeless arcade experiences.</p>
+<header class="topbar">
+  <a class="brand" href="./" aria-label="Pixelera home">
+    <span class="brand-mark">P</span>
+    <span>PIXELERA</span>
+  </a>
+  <span class="top-tag">CLASSICS NEVER FADE.</span>
 </header>
 
 <main>
-    <h2 class="section-title">🎮 Game Collection</h2>
 
-    <div class="game-grid">
+<section class="hero">
+  <div class="eyebrow">Your personal arcade</div>
 
-        <div class="game-card">
-            <div class="game-icon">💣</div>
-            <h3>Minesweeper</h3>
-            <p>Find the safe tiles and avoid hidden mines.</p>
-            <span class="status">COMPLETED</span>
-            <br>
-            <a class="launch" href="games/minesweeper/index.html">Play Game →</a>
-        </div>
+  <h1>Press start.<br><span>Make memories.</span></h1>
 
-        <div class="game-card">
-            <div class="game-icon">🐍</div>
-            <h3>Snake</h3>
-            <p>Eat, grow, and avoid crashing into yourself.</p>
-            <span class="status">COMPLETED</span>
-            <br>
-            <a class="launch" href="games/snake/index.html">Play Game →</a>
-        </div>
+  <p class="hero-copy">
+    A growing collection of small games, timeless challenges,
+    and fresh ideas. Pick a game and jump straight in.
+  </p>
 
-        <div class="game-card">
-            <div class="game-icon">🃏</div>
-            <h3>Solitaire</h3>
-            <p>Arrange your cards and complete the game.</p>
-            <span class="status">COMPLETED</span>
-            <br>
-            <a class="launch" href="games/solitaire/index.html">Play Game →</a>
-        </div>
+  <div class="hero-stats">
+    <div class="stat"><strong>12</strong><small>Playable games</small></div>
+    <div class="stat"><strong>8</strong><small>Coming soon</small></div>
+    <div class="stat"><strong>20</strong><small>In the arcade</small></div>
+  </div>
+</section>
 
-        <div class="game-card">
-            <div class="game-icon">🦖</div>
-            <h3>Dino Runner</h3>
-            <p>Jump over obstacles and beat your high score.</p>
-            <span class="status">COMPLETED</span>
-            <br>
-            <a class="launch" href="games/dino-runner/index.html">Play Game →</a>
-        </div>
+<section aria-labelledby="library-title">
 
-        <div class="game-card">
-            <div class="game-icon">🧱</div>
-            <h3>Breakout</h3>
-            <p>Break every brick using your bouncing ball.</p>
-            <span class="status">COMPLETED</span>
-            <br>
-            <a class="launch" href="games/breakout/index.html">Play Game →</a>
-        </div>
-
-        <div class="game-card">
-            <div class="game-icon">👾</div>
-            <h3>Space Invaders</h3>
-            <p>Defend Earth against waves of invading aliens.</p>
-            <span class="status">COMPLETED</span>
-            <br>
-            <a class="launch" href="games/space-invaders/index.html">Play Game →</a>
-        </div>
-
+  <div class="library-head">
+    <div>
+      <h2 id="library-title">The game library</h2>
+      <p>Choose your next challenge.</p>
     </div>
+    <span class="game-count" id="game-count">20 games</span>
+  </div>
+
+  <div class="toolbar">
+    <input
+      class="search"
+      id="search"
+      type="search"
+      placeholder="Search the arcade…"
+      aria-label="Search games"
+    >
+
+    <button class="filter active" data-filter="all">All games</button>
+    <button class="filter" data-filter="ready">Playable</button>
+    <button class="filter" data-filter="soon">Coming soon</button>
+  </div>
+
+  <div class="grid" id="game-grid">
+
+    <!-- PLAYABLE GAMES -->
+
+    <article class="game-card" data-status="ready">
+      <div class="card-top"><div class="game-icon">💣</div><span class="status ready">Playable</span></div>
+      <h3>Minesweeper</h3>
+      <p>Clear the board, read the clues, and avoid the hidden mines.</p>
+      <a class="launch" href="games/minesweeper/index.html">Play game ↗</a>
+    </article>
+
+    <article class="game-card" data-status="ready">
+      <div class="card-top"><div class="game-icon">🐍</div><span class="status ready">Playable</span></div>
+      <h3>Snake</h3>
+      <p>Collect food, grow longer, and don't run into yourself.</p>
+      <a class="launch" href="games/snake/index.html">Play game ↗</a>
+    </article>
+
+    <article class="game-card" data-status="ready">
+      <div class="card-top"><div class="game-icon">🃏</div><span class="status ready">Playable</span></div>
+      <h3>Solitaire</h3>
+      <p>Build your suits in order and clear the card tableau.</p>
+      <a class="launch" href="games/solitaire/index.html">Play game ↗</a>
+    </article>
+
+    <article class="game-card" data-status="ready">
+      <div class="card-top"><div class="game-icon">🦖</div><span class="status ready">Playable</span></div>
+      <h3>Dino Runner</h3>
+      <p>Jump over obstacles and see how far your run can go.</p>
+      <a class="launch" href="games/dino-runner/index.html">Play game ↗</a>
+    </article>
+
+    <article class="game-card" data-status="ready">
+      <div class="card-top"><div class="game-icon">🧱</div><span class="status ready">Playable</span></div>
+      <h3>Breakout</h3>
+      <p>Bounce the ball, break the wall, and keep it in play.</p>
+      <a class="launch" href="games/breakout/index.html">Play game ↗</a>
+    </article>
+
+    <article class="game-card" data-status="ready">
+      <div class="card-top"><div class="game-icon">👾</div><span class="status ready">Playable</span></div>
+      <h3>Space Invaders</h3>
+      <p>Defend your space from waves of incoming invaders.</p>
+      <a class="launch" href="games/space-invaders/index.html">Play game ↗</a>
+    </article>
+
+    <article class="game-card" data-status="ready">
+      <div class="card-top"><div class="game-icon">🔨</div><span class="status ready">Playable</span></div>
+      <h3>Whack-a-Mole</h3>
+      <p>React quickly and hit as many popping moles as you can.</p>
+      <a class="launch" href="games/whack-a-mole/index.html">Play game ↗</a>
+    </article>
+
+    <article class="game-card" data-status="ready">
+      <div class="card-top"><div class="game-icon">🐔</div><span class="status ready">Playable</span></div>
+      <h3>Crossy Cluck</h3>
+      <p>Guide your chicken across busy roads without getting squashed.</p>
+      <a class="launch" href="games/crossy-cluck/index.html">Play game ↗</a>
+    </article>
+
+    <article class="game-card" data-status="ready">
+      <div class="card-top"><div class="game-icon">🧠</div><span class="status ready">Playable</span></div>
+      <h3>Memory Match</h3>
+      <p>Flip the cards, remember their places, and find every pair.</p>
+      <a class="launch" href="games/memory-match/index.html">Play game ↗</a>
+    </article>
+
+    <article class="game-card" data-status="ready">
+      <div class="card-top"><div class="game-icon">🔢</div><span class="status ready">Playable</span></div>
+      <h3>2048</h3>
+      <p>Slide and combine matching tiles to reach the target number.</p>
+      <a class="launch" href="games/2048/index.html">Play game ↗</a>
+    </article>
+
+    <article class="game-card" data-status="ready">
+      <div class="card-top"><div class="game-icon">🎵</div><span class="status ready">Playable</span></div>
+      <h3>Simon Game</h3>
+      <p>Watch the pattern, remember the sequence, and repeat it.</p>
+      <a class="launch" href="games/simon-game/index.html">Play game ↗</a>
+    </article>
+
+    <article class="game-card" data-status="ready">
+      <div class="card-top"><div class="game-icon">🔴</div><span class="status ready">Playable</span></div>
+      <h3>Connect Four</h3>
+      <p>Drop your pieces and connect four before your opponent does.</p>
+      <a class="launch" href="games/connect-four/index.html">Play game ↗</a>
+    </article>
+
+    <!-- COMING SOON -->
+
+    <article class="game-card" data-status="soon">
+      <div class="card-top"><div class="game-icon">🪽</div><span class="status soon">Coming soon</span></div>
+      <h3>Sky Hopper</h3>
+      <p>Keep your little flyer airborne and navigate the gaps ahead.</p>
+      <span class="launch disabled">In development</span>
+    </article>
+
+    <article class="game-card" data-status="soon">
+      <div class="card-top"><div class="game-icon">数</div><span class="status soon">Coming soon</span></div>
+      <h3>Sudoku</h3>
+      <p>Fill the grid with numbers using logic, not guesses.</p>
+      <span class="launch disabled">In development</span>
+    </article>
+
+    <article class="game-card" data-status="soon">
+      <div class="card-top"><div class="game-icon">⌨️</div><span class="status soon">Coming soon</span></div>
+      <h3>Typing Speed Test</h3>
+      <p>Test your accuracy, rhythm, and words per minute.</p>
+      <span class="launch disabled">Planned</span>
+    </article>
+
+    <article class="game-card" data-status="soon">
+      <div class="card-top"><div class="game-icon">🂡</div><span class="status soon">Coming soon</span></div>
+      <h3>Blackjack</h3>
+      <p>A classic card game for points and practice, with no real-money play.</p>
+      <span class="launch disabled">Planned</span>
+    </article>
+
+    <article class="game-card" data-status="soon">
+      <div class="card-top"><div class="game-icon">🟪</div><span class="status soon">Coming soon</span></div>
+      <h3>Falling Blocks</h3>
+      <p>Fit falling shapes together and clear complete rows.</p>
+      <span class="launch disabled">Planned</span>
+    </article>
+
+    <article class="game-card" data-status="soon">
+      <div class="card-top"><div class="game-icon">⭕</div><span class="status soon">Coming soon</span></div>
+      <h3>Tic-Tac-Toe</h3>
+      <p>A quick strategy duel. Make a line of three to win.</p>
+      <span class="launch disabled">Planned</span>
+    </article>
+
+    <article class="game-card" data-status="soon">
+      <div class="card-top"><div class="game-icon">🔤</div><span class="status soon">Coming soon</span></div>
+      <h3>Hangman</h3>
+      <p>Guess the hidden word one letter at a time.</p>
+      <span class="launch disabled">Planned</span>
+    </article>
+
+    <article class="game-card" data-status="soon">
+      <div class="card-top"><div class="game-icon">✊</div><span class="status soon">Coming soon</span></div>
+      <h3>Rock Paper Scissors</h3>
+      <p>Choose your move and challenge the computer.</p>
+      <span class="launch disabled">Planned</span>
+    </article>
+
+  </div>
+
+  <div class="empty" id="empty">No games match your search.</div>
+</section>
+
+<aside class="note">
+  <h2>More games are on the way.</h2>
+  <p>
+    Completed games are linked to their folders; upcoming ideas stay
+    marked as coming soon until their game pages are ready.
+    If a Play button opens a missing page, check that game's folder
+    name and update its link in this file.
+  </p>
+</aside>
+
 </main>
 
 <footer>
-    <p>PIXELERA © 2026</p>
-    <p style="margin-top:8px;">Classics Never Fade.</p>
+  <span><strong>PIXELERA</strong> · Classics Never Fade.</span>
+  <span>Made for the love of games.</span>
 </footer>
 
+</div>
+
+<script>
+const searchInput = document.getElementById("search");
+const filterButtons = [...document.querySelectorAll(".filter")];
+const cards = [...document.querySelectorAll(".game-card")];
+const empty = document.getElementById("empty");
+const count = document.getElementById("game-count");
+
+let activeFilter = "all";
+
+function updateLibrary() {
+  const query = searchInput.value.trim().toLowerCase();
+  let visible = 0;
+
+  cards.forEach(card => {
+    const matchesText = card.textContent.toLowerCase().includes(query);
+    const matchesFilter =
+      activeFilter === "all" ||
+      card.dataset.status === activeFilter;
+
+    const show = matchesText && matchesFilter;
+
+    card.hidden = !show;
+
+    if (show) visible++;
+  });
+
+  count.textContent =
+    `${visible} game${visible === 1 ? "" : "s"}`;
+
+  empty.style.display = visible ? "none" : "block";
+}
+
+searchInput.addEventListener("input", updateLibrary);
+
+filterButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    activeFilter = button.dataset.filter;
+
+    filterButtons.forEach(item => {
+      item.classList.toggle("active", item === button);
+    });
+
+    updateLibrary();
+  });
+});
+
+updateLibrary();
+</script>
+
 </body>
-  </html>
-  
+</html>
