@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simon Game | Pixelera</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <p class="brand">Pixelera</p>
+    <h1>Simon</h1>
+  </header>
+  <div class="scores">
+    <p>Round <b id="level">0</b></p>
+    <p>Best <b id="best">0</b></p>
+  </div>
+  <p id="status" role="status">Press start</p>
+  <div class="console">
+    <button class="pad" id="pad0" aria-label="Green (Q or 1)"></button>
+    <button class="pad" id="pad1" aria-label="Red (W or 2)"></button>
+    <button class="pad" id="pad2" aria-label="Yellow (A or 3)"></button>
+    <button class="pad" id="pad3" aria-label="Blue (S or 4)"></button>
+    <div class="hub" id="hub" aria-hidden="true">–</div>
+    <div id="overlay" role="dialog" aria-labelledby="title">
+      <h2 id="title">Ready?</h2>
+      <p id="text">Watch the lights, then repeat them in order.</p>
+      <button class="btn" id="primary">Start game</button>
+      <button class="btn" id="secondary" hidden>New game</button>
+    </div>
+  </div>
+  <nav>
+    <button class="btn" id="restart">Restart</button>
+    <button class="btn" id="sound">Sound on</button>
+    <button class="btn" id="strict">Strict off</button>
+  </nav>
+  <p class="help">Tap or click the pads. Keys: Q W A S or 1 2 3 4.</p>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
