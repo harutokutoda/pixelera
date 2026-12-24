@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Retro Road Driver | Pixelera</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Retro Road Driver</h1>
+  <p>Pixelera. Classics never fade.</p>
+</header>
+<dl id="hud">
+  <div><dt>Score</dt><dd id="score">0</dd></div>
+  <div><dt>Distance</dt><dd id="distance">0 m</dd></div>
+  <div><dt>Speed</dt><dd id="speed">0 km/h</dd></div>
+  <div><dt>Best</dt><dd id="best">0 m</dd></div>
+</dl>
+<main id="stage">
+  <div id="screen">
+    <canvas id="game" width="360" height="640" aria-label="Highway game area"></canvas>
+    <section id="overlay" aria-live="polite">
+      <h2 id="title">Ready to drive?</h2>
+      <p id="message">Dodge traffic with A and D or the arrow keys. Shave past cars (+150) and catch a rare shield to survive one hit.</p>
+      <div id="modes" role="group" aria-label="Difficulty">
+        <button data-mode="easy">Easy</button><button data-mode="normal">Normal</button><button data-mode="hard">Hard</button>
+      </div>
+      <button id="action">Start</button>
+    </section>
+  </div>
+</main>
+<nav>
+  <button id="pause" disabled>Pause</button>
+  <button id="restart">Restart</button>
+  <button id="sound" aria-pressed="true">Sound on</button>
+</nav>
+<script src="script.js"></script>
+</body>
+</html>
