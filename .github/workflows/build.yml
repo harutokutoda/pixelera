@@ -1,0 +1,120 @@
+name: Build EXEs from zips
+
+on:
+  push:
+    branches: [main]
+    paths: ['*.zip', '.github/workflows/build.yml']
+  workflow_dispatch:
+
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    outputs:
+      zips: ${{ steps.list.outputs.zips }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: list
+        shell: python
+        run: |
+          import glob, json, os
+          zips = sorted(f for f in glob.glob('*') if f.lower().endswith('.zip'))
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+              out.write('zips=' + json.dumps(zips) + '\n')
+
+  build:
+    needs: find
+    if: needs.find.outputs.zips != '[]'
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        zip: ${{ fromJSON(needs.find.outputs.zips) }}
+    env:
+      ZIP: ${{ matrix.zip }}
+      RUSTFLAGS: -C target-feature=+crt-static
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Prepare app
+        shell: python
+        run: |
+          import hashlib, json, os, pathlib, re, shutil, struct, zipfile
+          P = pathlib.Path
+          zname = os.environ['ZIP']
+          name = P(zname).stem
+
+          zipfile.ZipFile(zname).extractall('unzipped')
+          found = [p for p in P('unzipped').rglob('*')
+                   if p.name.lower() == 'index.html' and '__MACOSX' not in p.parts]
+          if not found:
+              raise SystemExit('No index.html inside ' + zname)
+          root = min(found, key=lambda p: len(p.parts))
+          shutil.copytree(root.parent, 'app/src', ignore=shutil.ignore_patterns('.git', '__MACOSX'))
+          if root.name != 'index.html':
+              os.rename('app/src/' + root.name, 'app/src/index.html')
+
+          def write(path, text):
+              P(path).parent.mkdir(parents=True, exist_ok=True)
+              P(path).write_text(text, encoding='utf-8')
+
+          write('app/src-tauri/Cargo.toml', '''
+          [package]
+          name = "game"
+          version = "1.0.0"
+          edition = "2021"
+
+          [build-dependencies]
+          tauri-build = { version = "2", features = [] }
+
+          [dependencies]
+          tauri = { version = "2", features = ["custom-protocol"] }
+
+          [profile.release]
+          opt-level = "z"
+          lto = true
+          codegen-units = 1
+          panic = "abort"
+          strip = true
+          ''')
+          write('app/src-tauri/build.rs', 'fn main() { tauri_build::build() }')
+          write('app/src-tauri/src/main.rs', '''
+          #![windows_subsystem = "windows"]
+          fn main() {
+              tauri::Builder::default()
+                  .run(tauri::generate_context!())
+                  .expect("failed to start");
+          }
+          ''')
+
+          slug = re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-')[:30]
+          uid = slug + '-' + hashlib.sha1(name.encode()).hexdigest()[:6]
+          write('app/src-tauri/tauri.conf.json', json.dumps({
+              'productName': name,
+              'version': '1.0.0',
+              'identifier': 'com.pixelera.g' + uid,
+              'build': {'frontendDist': '../src'},
+              'app': {'windows': [{'title': name, 'width': 1000, 'height': 760}]},
+              'bundle': {'active': False, 'icon': ['icons/icon.ico']},
+          }))
+
+          # Plain 32x32 gold icon
+          px = bytes([0x3d, 0xc8, 0xff, 0xff]) * 1024
+          bmp = struct.pack('<IiiHHIIiiII', 40, 32, 64, 1, 32, 0, 0, 0, 0, 0, 0) + px + bytes(128)
+          ico = struct.pack('<HHHBBBBHHII', 0, 1, 1, 32, 32, 0, 0, 1, 32, len(bmp), 22) + bmp
+          P('app/src-tauri/icons').mkdir(parents=True)
+          P('app/src-tauri/icons/icon.ico').write_bytes(ico)
+
+          with open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as env:
+              env.write('NAME=' + name + '\n')
+
+      - name: Build
+        run: |
+          cargo build --release --manifest-path app/src-tauri/Cargo.toml
+          Copy-Item app/src-tauri/target/release/game.exe -Destination "$env:NAME.exe"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.NAME }}
+          path: ${{ env.NAME }}.exe
+          if-no-files-found: error
