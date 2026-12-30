@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="backup.js"></script>
+<script src="shell.js"></script>
+<script src="px.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10121d">
+  <meta name="description" content="A retro arcade Rock Paper Scissors game from Pixelera.">
+  <title>Rock Paper Scissors — Pixelera</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+<link rel="stylesheet" href="polish.css">
+<script src="fit.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" aria-label="Pixelera home"><span class="brand-mark">P</span><span>PIXELERA<span class="brand-dot">.</span></span></a>
+      <span class="game-tag"><span class="live-dot"></span> ARCADE CLASSIC</span>
+    </header>
+
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">/// PLAYER VS MACHINE</p>
+      <h1 id="page-title">ROCK <span>·</span> PAPER <span>·</span><br class="mobile-break"> SCISSORS</h1>
+      <p class="subtitle">Make your move. Outsmart the machine. Own the scoreboard.</p>
+    </section>
+
+    <section class="settings panel" aria-label="Game settings">
+      <div class="setting-group">
+        <label for="mode-select">MATCH MODE</label>
+        <select id="mode-select">
+          <option value="3">BEST OF 3</option>
+          <option value="5">BEST OF 5</option>
+          <option value="unlimited">UNLIMITED</option>
+        </select>
+      </div>
+      <div class="setting-group">
+        <label for="difficulty-select">CPU DIFFICULTY</label>
+        <select id="difficulty-select">
+          <option value="easy">EASY</option>
+          <option value="medium" selected>MEDIUM</option>
+          <option value="hard">HARD</option>
+        </select>
+      </div>
+      <div class="setting-note" id="difficulty-note">Mostly random · occasional pattern reads</div>
+    </section>
+
+    <section class="scoreboard" aria-label="Match scoreboard">
+      <article class="score-card player-card">
+        <div class="score-label"><span class="player-indicator"></span> YOU</div>
+        <div class="score-value" id="player-score">0</div>
+        <div class="score-caption">PLAYER</div>
+      </article>
+      <div class="score-middle"><span class="vs">VS</span><span class="round-label" id="round-label">ROUND 1</span></div>
+      <article class="score-card cpu-card">
+        <div class="score-label"><span class="cpu-indicator"></span> CPU</div>
+        <div class="score-value" id="computer-score">0</div>
+        <div class="score-caption">COMPUTER</div>
+      </article>
+    </section>
+
+    <section class="arena panel" aria-label="Round play area">
+      <div class="arena-heading"><span>THE ARENA</span><span class="arena-status" id="arena-status">AWAITING YOUR MOVE</span></div>
+      <div class="duel">
+        <div class="contestant">
+          <div class="choice-display" id="player-display" aria-label="Your choice">?</div>
+          <span class="contestant-name">YOU</span>
+        </div>
+        <div class="duel-divider"><span>✦</span></div>
+        <div class="contestant">
+          <div class="choice-display cpu-display" id="computer-display" aria-label="Computer choice">?</div>
+          <span class="contestant-name">CPU</span>
+        </div>
+      </div>
+      <div class="result-wrap" aria-live="polite" aria-atomic="true">
+        <div class="result-title" id="result-title">MAKE YOUR MOVE</div>
+        <p class="result-message" id="result-message">Choose rock, paper, or scissors to start the round.</p>
+      </div>
+      <div class="progress-area">
+        <div class="progress-copy"><span>MATCH PROGRESS</span><span id="progress-text">0 / 2 wins</span></div>
+        <div class="progress-track" id="progress-track" role="progressbar" aria-label="Match progress" aria-valuemin="0" aria-valuemax="2" aria-valuenow="0"><span id="progress-fill"></span></div>
+      </div>
+    </section>
+
+    <section class="choices-section" aria-labelledby="choose-title">
+      <div class="section-heading"><h2 id="choose-title">CHOOSE YOUR WEAPON</h2><span>01 — 03</span></div>
+      <div class="choice-grid">
+        <button class="choice-card" type="button" data-choice="rock" aria-label="Choose Rock">
+          <span class="choice-icon" aria-hidden="true">✊</span><span class="choice-name">ROCK</span><span class="choice-hint">CRUSHES SCISSORS</span>
+        </button>
+        <button class="choice-card" type="button" data-choice="paper" aria-label="Choose Paper">
+          <span class="choice-icon" aria-hidden="true">✋</span><span class="choice-name">PAPER</span><span class="choice-hint">COVERS ROCK</span>
+        </button>
+        <button class="choice-card" type="button" data-choice="scissors" aria-label="Choose Scissors">
+          <span class="choice-icon" aria-hidden="true">✌️</span><span class="choice-name">SCISSORS</span><span class="choice-hint">CUTS PAPER</span>
+        </button>
+      </div>
+      <div class="action-row">
+        <button class="action-button primary" id="play-again" type="button" hidden>↻ PLAY AGAIN</button>
+        <button class="action-button secondary" id="new-match" type="button">＋ NEW MATCH</button>
+      </div>
+    </section>
+
+    <section class="stats panel" aria-labelledby="stats-title">
+      <div class="stats-heading"><div><p class="eyebrow">YOUR ARCADE RECORD</p><h2 id="stats-title">CAREER STATS</h2></div><span class="saved-label"><span class="saved-dot"></span> AUTO-SAVED</span></div>
+      <div class="stats-grid">
+        <div class="stat-item"><span class="stat-number" id="stat-wins">0</span><span class="stat-name">WINS</span></div>
+        <div class="stat-item"><span class="stat-number" id="stat-losses">0</span><span class="stat-name">LOSSES</span></div>
+        <div class="stat-item"><span class="stat-number" id="stat-draws">0</span><span class="stat-name">DRAWS</span></div>
+        <div class="stat-item"><span class="stat-number" id="stat-streak">0</span><span class="stat-name">WIN STREAK</span></div>
+        <div class="stat-item best-stat"><span class="stat-number" id="stat-best">0</span><span class="stat-name">BEST STREAK</span></div>
+      </div>
+    </section>
+
+    <footer><span>PIXELERA ARCADE</span><span>BUILT FOR THE LOVE OF PLAY <b>♥</b></span></footer>
+  </main>
+</body>
+</html>
+

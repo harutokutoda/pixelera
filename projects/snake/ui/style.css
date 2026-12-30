@@ -1,0 +1,177 @@
+/* ---------- Base ---------- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: radial-gradient(circle at 50% 0%, #1e293b 0%, #0b1120 70%);
+  color: #e2e8f0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ---------- Layout ---------- */
+.game {
+  width: min(94vw, 440px);
+  padding: 20px;
+  background: #111c31;
+  border: 1px solid #22304a;
+  border-radius: 16px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+.title {
+  margin: 0 0 16px;
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-transform: uppercase;
+  color: #93c5fd;
+}
+
+/* ---------- HUD ---------- */
+.hud {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 4px;
+  background: #16233a;
+  border: 1px solid #22304a;
+  border-radius: 10px;
+}
+
+.stat .label {
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.stat .value {
+  font-size: 1.15rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #f1f5f9;
+}
+
+/* ---------- Board ---------- */
+.canvas-wrap {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #22304a;
+  border-radius: 12px;
+  background: #0b1526;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  touch-action: none; /* lets us handle swipes ourselves */
+}
+
+/* ---------- Overlay ---------- */
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px;
+  text-align: center;
+  background: rgba(8, 14, 26, 0.84);
+  backdrop-filter: blur(3px);
+  transition: opacity 0.18s ease;
+}
+
+.overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.overlay-title {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #93c5fd;
+}
+
+.overlay-text {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #94a3b8;
+}
+
+/* ---------- Status ---------- */
+.status {
+  min-height: 1.2em;
+  margin: 12px 0 0;
+  font-size: 0.85rem;
+  text-align: center;
+  color: #94a3b8;
+}
+
+/* ---------- Controls ---------- */
+.controls {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.btn {
+  flex: 1;
+  padding: 11px 10px;
+  border: 1px solid #2b3a55;
+  border-radius: 10px;
+  background: #1b2941;
+  color: #cbd5e1;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+}
+
+.btn:hover:not(:disabled)  { background: #24354f; }
+.btn:active:not(:disabled) { transform: scale(0.97); }
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn.primary {
+  border-color: #2563eb;
+  background: #1d4ed8;
+  color: #fff;
+}
+
+.btn.primary:hover { background: #2563eb; }
+
+/* ---------- Hint ---------- */
+.hint {
+  margin: 12px 0 0;
+  font-size: 0.72rem;
+  text-align: center;
+  color: #475569;
+}

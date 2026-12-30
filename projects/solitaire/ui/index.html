@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="backup.js"></script>
+<script src="shell.js"></script>
+<script src="px.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Klondike Solitaire</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="polish.css">
+</head>
+<body>
+
+<div class="app">
+  <header>
+    <h1>♠ Klondike Solitaire</h1>
+    <div class="stats">
+      <div class="chip"><span class="label">Moves</span><span id="movesEl">0</span></div>
+      <div class="chip"><span class="label">Time</span><span id="timerEl">00:00</span></div>
+    </div>
+    <div class="controls">
+      <button id="undoBtn" title="Undo (U)">↶ Undo</button>
+      <button id="newBtn" title="New Game (N)">New Game</button>
+      <select id="drawMode" title="Cards drawn from the stock">
+        <option value="1">Draw 1</option>
+        <option value="3">Draw 3</option>
+      </select>
+    </div>
+  </header>
+
+  <div class="board-outer" id="boardOuter">
+    <div class="board-wrap" id="boardWrap">
+      <div class="board" id="board"></div>
+    </div>
+  </div>
+
+  <p class="hint">Drag a card to move it, or click to pick up and click again to place. Double‑click a card to send it to its foundation.</p>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="win-card">
+    <h2>You win! 🎉</h2>
+    <p class="sub"><span id="winMoves">0</span> moves &nbsp;·&nbsp; <span id="winTime">00:00</span></p>
+    <button id="winNewBtn">Play Again</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

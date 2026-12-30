@@ -1,0 +1,201 @@
+{
+  "games": [
+    {
+      "id": "2048",
+      "name": "2048",
+      "genre": "Puzzle",
+      "description": "Slide and merge tiles to reach 2048.",
+      "type": "native",
+      "path": "games/2048/2048.exe"
+    },
+    {
+      "id": "blackjack",
+      "name": "Blackjack",
+      "genre": "Cards",
+      "description": "Get closer to 21 than the dealer.",
+      "type": "native",
+      "path": "games/blackjack/blackjack.exe",
+      "scoreLabel": "Best win streak"
+    },
+    {
+      "id": "breakout",
+      "name": "Breakout",
+      "genre": "Arcade",
+      "description": "Bounce the ball and clear the bricks.",
+      "type": "native",
+      "path": "games/breakout/breakout.exe"
+    },
+    {
+      "id": "checkers",
+      "name": "Checkers",
+      "genre": "Board",
+      "description": "Classic draughts against a friend or the computer.",
+      "type": "native",
+      "path": "games/checkers/checkers.exe",
+      "scoreLabel": "Wins vs computer"
+    },
+    {
+      "id": "connect-four",
+      "name": "Connect Four",
+      "genre": "Board",
+      "description": "Line up four discs first.",
+      "type": "native",
+      "path": "games/connect-four/connect-four.exe",
+      "scoreLabel": "Wins vs computer"
+    },
+    {
+      "id": "crossy-cluck",
+      "name": "Crossy Cluck",
+      "genre": "Arcade",
+      "description": "Get the chicken across endless traffic.",
+      "type": "native",
+      "path": "games/crossy-cluck/crossy-cluck.exe"
+    },
+    {
+      "id": "dino-runner",
+      "name": "Dino Runner",
+      "genre": "Arcade",
+      "description": "Jump obstacles and survive the Blood Moon.",
+      "type": "native",
+      "path": "games/dino-runner/dino-runner.exe"
+    },
+    {
+      "id": "flappy-bird",
+      "name": "Moth Flight",
+      "genre": "Arcade",
+      "description": "Flap between the lantern towers.",
+      "type": "native",
+      "path": "games/flappy-bird/flappy-bird.exe"
+    },
+    {
+      "id": "hangman",
+      "name": "Hangman",
+      "genre": "Word",
+      "description": "Guess the word letter by letter.",
+      "type": "native",
+      "path": "games/hangman/hangman.exe",
+      "scoreLabel": "Best streak"
+    },
+    {
+      "id": "memory-match",
+      "name": "Memory Match",
+      "genre": "Puzzle",
+      "description": "Find every pair of cards.",
+      "type": "native",
+      "path": "games/memory-match/memory-match.exe",
+      "scoreLabel": "Wins"
+    },
+    {
+      "id": "minesweeper",
+      "name": "Minesweeper",
+      "genre": "Puzzle",
+      "description": "Clear the field without hitting a mine.",
+      "type": "native",
+      "path": "games/minesweeper/minesweeper.exe"
+    },
+    {
+      "id": "retro-road-driver-2d",
+      "name": "Retro Road Driver",
+      "genre": "Racing",
+      "description": "Dodge traffic and drive as far as you can.",
+      "type": "native",
+      "path": "games/retro-road-driver-2d/retro-road-driver-2d.exe",
+      "scoreLabel": "Distance (m)"
+    },
+    {
+      "id": "rock-paper-scissors",
+      "name": "Rock Paper Scissors",
+      "genre": "Casual",
+      "description": "Outsmart the computer.",
+      "type": "native",
+      "path": "games/rock-paper-scissors/rock-paper-scissors.exe",
+      "scoreLabel": "Matches won"
+    },
+    {
+      "id": "simon",
+      "name": "Simon",
+      "genre": "Memory",
+      "description": "Repeat the growing light sequence.",
+      "type": "native",
+      "path": "games/simon/simon.exe",
+      "scoreLabel": "Longest sequence"
+    },
+    {
+      "id": "snake",
+      "name": "Snake",
+      "genre": "Arcade",
+      "description": "Eat, grow and avoid the walls.",
+      "type": "native",
+      "path": "games/snake/snake.exe"
+    },
+    {
+      "id": "solitaire",
+      "name": "Klondike Solitaire",
+      "genre": "Cards",
+      "description": "Sort the deck onto the foundations.",
+      "type": "native",
+      "path": "games/solitaire/solitaire.exe",
+      "scoreLabel": "Wins"
+    },
+    {
+      "id": "space-invaders",
+      "name": "Space Invaders",
+      "genre": "Shooter",
+      "description": "Hold back the alien waves.",
+      "type": "native",
+      "path": "games/space-invaders/space-invaders.exe"
+    },
+    {
+      "id": "sudoku",
+      "name": "Sudoku",
+      "genre": "Puzzle",
+      "description": "Fill the grid with the digits 1 to 9.",
+      "type": "native",
+      "path": "games/sudoku/sudoku.exe",
+      "scoreLabel": "Puzzles solved"
+    },
+    {
+      "id": "tetris",
+      "name": "Stackfall",
+      "genre": "Puzzle",
+      "description": "Stack falling blocks and clear rows.",
+      "type": "native",
+      "path": "games/tetris/tetris.exe"
+    },
+    {
+      "id": "tic-tac-toe",
+      "name": "Tic-Tac-Toe",
+      "genre": "Board",
+      "description": "Get three in a row.",
+      "type": "native",
+      "path": "games/tic-tac-toe/tic-tac-toe.exe",
+      "scoreLabel": "Wins vs computer"
+    },
+    {
+      "id": "typing-speed-test",
+      "name": "Typing Speed Test",
+      "genre": "Skill",
+      "description": "Measure your words per minute.",
+      "type": "native",
+      "path": "games/typing-speed-test/typing-speed-test.exe",
+      "scoreLabel": "Best WPM"
+    },
+    {
+      "id": "whack-a-mole",
+      "name": "Whack-a-Mole",
+      "genre": "Arcade",
+      "description": "Hit the moles before they hide.",
+      "type": "native",
+      "path": "games/whack-a-mole/whack-a-mole.exe"
+    },
+    {
+      "id": "wordle",
+      "name": "Word Quest",
+      "genre": "Word",
+      "description": "Find the five-letter word in six tries.",
+      "type": "native",
+      "path": "games/wordle/wordle.exe",
+      "scoreLabel": "Best daily streak"
+    }
+  ]
+}

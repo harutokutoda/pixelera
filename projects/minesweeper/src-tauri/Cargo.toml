@@ -1,0 +1,20 @@
+[package]
+name = "px-minesweeper"
+edition = "2021"
+
+[lib]
+name = "px_minesweeper"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+rusqlite = { version = "0.44", features = ["bundled"] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
