@@ -1,7 +1,8 @@
 name: Build games
 
-# Runs when a build kit zip or this file is uploaded. It can also be started by
-# hand from the Actions tab, where you choose which games to build.
+# Builds from a build kit zip, or from the same files uploaded unzipped,
+# whichever was committed last. Runs when either of those or this file changes.
+# It can also be started by hand from the Actions tab.
 on:
   workflow_dispatch:
     inputs:
@@ -10,7 +11,10 @@ on:
         default: dino-runner
   push:
     paths:
-      - "*.zip"
+      - "**/*.zip"
+      - "**/build.ps1"
+      - "**/pixelera.rs"
+      - "**/projects/**"
       - ".github/workflows/build-games.yml"
 
 permissions:
@@ -24,15 +28,33 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Unpack the newest build kit
+      - name: Find the build kit
         shell: pwsh
         run: |
-          $zip = Get-ChildItem -Filter *.zip |
-            Sort-Object { [long](git log -1 --format=%ct -- $_.Name) } |
-            Select-Object -Last 1
-          if (-not $zip) { throw "Upload the build kit zip to the top of the repository." }
-          Write-Host "Using $($zip.Name)"
-          Expand-Archive $zip.FullName -DestinationPath kit
+          function Committed($paths) { [long](git log -1 --format=%ct -- $paths) }
+          $zip = Get-ChildItem -Recurse -Filter *.zip |
+            Sort-Object { Committed $_.FullName } | Select-Object -Last 1
+          $script = Get-ChildItem -Recurse -Filter build.ps1 |
+            Sort-Object { Committed $_.FullName } | Select-Object -Last 1
+          if (-not $zip -and -not $script) {
+            throw "No build.ps1 found. Upload build.ps1 and pixelera.rs next to the projects folder."
+          }
+          $zipTime = if ($zip) { Committed $zip.FullName } else { -1 }
+          $looseTime = -1
+          if ($script) {
+            $folder = $script.Directory.FullName
+            $parts = "build.ps1", "pixelera.rs", "games.json", "projects" |
+              ForEach-Object { Join-Path $folder $_ } | Where-Object { Test-Path $_ }
+            $looseTime = Committed $parts
+          }
+          New-Item -ItemType Directory kit | Out-Null
+          if ($zipTime -gt $looseTime) {
+            Write-Host "Using $($zip.Name)"
+            Expand-Archive $zip.FullName -DestinationPath kit -Force
+          } else {
+            Write-Host "Using the unzipped files in $folder"
+            Copy-Item $parts kit -Recurse
+          }
 
       - uses: cargo-bins/cargo-binstall@v1.31.0
 
